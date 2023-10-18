@@ -34,3 +34,4 @@ build/
 db.lock.db
 db.mv.db
 
+index/
