@@ -32,4 +32,5 @@ build/
 ### VS Code ###
 .vscode/
 db.mv.db
+db.lock.db
 index/
