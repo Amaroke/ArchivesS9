@@ -19,28 +19,34 @@ public class TaskAnalysisDriver extends Configured implements Tool {
 
         Configuration conf = this.getConf();
 
+        // Création d'un nouveau job Map/Reduce et configuration
         Job job = Job.getInstance(conf);
-
         job.setJarByClass(TaskAnalysisDriver.class);
         job.setJobName("Task Analysis");
 
+        // Définition des chemins d'entrée et de sortie des données
         FileInputFormat.setInputPaths(job, new Path(args[0]));
         FileOutputFormat.setOutputPath(job, new Path(args[1]));
 
+        // Configuration des classes Mapper et Reducer
         job.setMapperClass(TaskInstanceMapper.class);
         job.setReducerClass(TaskReducer.class);
 
+        // Définition des types de sortie du Mapper
         job.setMapOutputKeyClass(Text.class);
         job.setMapOutputValueClass(IntWritable.class);
 
+        // Définition des types de sortie finaux
         job.setOutputKeyClass(Text.class);
         job.setOutputValueClass(Text.class);
 
+        // Exécution de la tâche MapReduce et attente de sa terminaison
         boolean success = job.waitForCompletion(true);
         return success ? 0 : 1;
     }
 
     public static void main(String[] args) throws Exception {
+        // Exécution de la tâche en utilisant ToolRunner qui gère les configurations
         int exitCode = ToolRunner.run(new Configuration(), new TaskAnalysisDriver(), args);
         System.exit(exitCode);
     }
